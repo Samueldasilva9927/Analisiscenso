@@ -266,6 +266,18 @@ code {
   width: 42px; height: 1px;
   background: linear-gradient(90deg, transparent, var(--cyan));
 }
+.eyebrow-stars {
+  margin-left: 2px;
+  font-size: 13px;
+  letter-spacing: 0.08em;
+  color: var(--amber);
+  text-shadow: 0 0 10px rgba(251, 191, 36, 0.55), 0 0 26px rgba(251, 191, 36, 0.25);
+  animation: stars-glow 3.2s ease-in-out infinite;
+}
+@keyframes stars-glow {
+  0%, 100% { opacity: 0.82; }
+  50% { opacity: 1; text-shadow: 0 0 14px rgba(251, 191, 36, 0.8), 0 0 34px rgba(251, 191, 36, 0.35); }
+}
 
 .hero h1 {
   font-size: clamp(58px, 11.5vw, 148px);
@@ -296,6 +308,10 @@ code {
   line-height: 1.65;
 }
 .hero-sub strong { color: var(--text); font-weight: 600; }
+.hero-sub strong.gold {
+  color: var(--amber);
+  text-shadow: 0 0 18px rgba(251, 191, 36, 0.28);
+}
 
 .hero-actions {
   display: flex;
