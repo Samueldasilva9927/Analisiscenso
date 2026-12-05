@@ -27,6 +27,7 @@ app.js              Gráficos Chart.js, interacciones y animaciones
 datos.js            Datos del censo (generado, no editar a mano)
 generar_datos.py    Script que lee el Excel y escribe datos.js
 datos_censo_2022.xlsx  Planilla original (INDEC)
+assets/             Retratos y fotos de fondo (Wikimedia Commons)
 ```
 
 ## Reproducir los datos
@@ -51,3 +52,12 @@ INDEC, *Censo Nacional de Población, Hogares y Viviendas 2022. Resultados defin
 https://censo.gob.ar/index.php/datos_definitivos/
 
 Los datos son agregados y públicos. Hecho con fines educativos.
+
+## Créditos de las imágenes
+
+Las imágenes de fondo se usan con licencias libres, vía Wikimedia Commons:
+
+- José de San Martín, Manuel Belgrano y Fray Mamerto Esquiú: dominio público.
+- Lionel Messi, foto de Hossein Zohrevand: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0).
+- Celebración de la final 2022, foto de Sebas: [CC BY 3.0](https://creativecommons.org/licenses/by/3.0).
+- Diego Maradona en 1986 (El Gráfico): dominio público.

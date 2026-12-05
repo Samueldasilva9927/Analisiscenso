@@ -249,7 +249,81 @@ code {
   transition: opacity 0.4s;
   filter: blur(20px);
 }
-.hero-inner { position: relative; max-width: 980px; }
+.hero-inner { position: relative; max-width: 980px; z-index: 2; }
+
+/* ---------------------- PRÓCERES Y CAMPEONES (fondo) ---------------------- */
+.bg-legends {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+}
+.bg-legend {
+  position: absolute;
+  filter: grayscale(1) contrast(1.06) brightness(0.85) blur(13px);
+  opacity: 0.055;
+  mix-blend-mode: luminosity;
+  -webkit-user-select: none;
+  user-select: none;
+}
+.bl-san { left: -7vw; top: 8vh; height: 66vh; }
+.bl-messi { right: -7vw; top: 26vh; height: 62vh; }
+.bl-esq { left: 32vw; bottom: -16vh; height: 46vh; }
+.bl-maradona { right: 30vw; top: 4vh; height: 36vh; }
+
+.hero-legends {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+.hero-legends .hl {
+  position: absolute;
+  width: auto;
+  object-fit: cover;
+  object-position: center top;
+  filter: grayscale(1) sepia(0.14) contrast(1.06) brightness(0.82) blur(2px);
+  mix-blend-mode: luminosity;
+  -webkit-user-select: none;
+  user-select: none;
+}
+.hl-san {
+  left: max(-70px, -4vw);
+  top: 48%;
+  height: min(78vh, 760px);
+  transform: translateY(-50%);
+  opacity: 0.28;
+  -webkit-mask-image: linear-gradient(90deg, #000 0%, rgba(0, 0, 0, 0.82) 38%, transparent 90%);
+  mask-image: linear-gradient(90deg, #000 0%, rgba(0, 0, 0, 0.82) 38%, transparent 90%);
+}
+.hl-bel {
+  left: 4vw;
+  bottom: -4vh;
+  height: min(34vh, 330px);
+  opacity: 0.15;
+  -webkit-mask-image: radial-gradient(ellipse 80% 80% at 50% 55%, #000 12%, transparent 76%);
+  mask-image: radial-gradient(ellipse 80% 80% at 50% 55%, #000 12%, transparent 76%);
+}
+.hl-messi {
+  right: max(-70px, -4vw);
+  top: 46%;
+  height: min(74vh, 720px);
+  transform: translateY(-50%);
+  opacity: 0.3;
+  -webkit-mask-image: linear-gradient(270deg, #000 0%, rgba(0, 0, 0, 0.82) 38%, transparent 90%);
+  mask-image: linear-gradient(270deg, #000 0%, rgba(0, 0, 0, 0.82) 38%, transparent 90%);
+}
+.hl-maradona {
+  right: 4vw;
+  bottom: -5vh;
+  height: min(38vh, 370px);
+  opacity: 0.16;
+  -webkit-mask-image: radial-gradient(ellipse 80% 80% at 50% 55%, #000 12%, transparent 76%);
+  mask-image: radial-gradient(ellipse 80% 80% at 50% 55%, #000 12%, transparent 76%);
+}
+.hero-glow { z-index: 1; }
 
 .eyebrow {
   display: inline-flex;
@@ -1060,14 +1134,56 @@ canvas { max-width: 100%; }
   font-size: 15px;
 }
 
+/* ---------------------- FRAY MAMERTO ESQUIÚ (Catamarca) ---------------------- */
+#catamarca { position: relative; isolation: isolate; }
+.catamarca-portrait {
+  position: absolute;
+  z-index: -1;
+  top: 70px;
+  right: max(-40px, -2vw);
+  width: min(30vw, 340px);
+  height: 560px;
+  pointer-events: none;
+  opacity: 0.12;
+}
+.catamarca-portrait img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+  filter: grayscale(1) contrast(1.06) brightness(0.85) blur(2.5px);
+  -webkit-mask-image: radial-gradient(ellipse 72% 76% at 50% 45%, #000 16%, transparent 78%);
+  mask-image: radial-gradient(ellipse 72% 76% at 50% 45%, #000 16%, transparent 78%);
+}
+
 /* ----------------------------- FOOTER ----------------------------- */
 .footer {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
   margin-top: clamp(70px, 9vw, 110px);
   border-top: 1px solid var(--line);
   background: rgba(6, 9, 16, 0.7);
   padding: 44px clamp(18px, 4vw, 46px);
 }
+.footer-legends {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+}
+.footer-legends img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 32%;
+  filter: grayscale(1) contrast(1.05) brightness(0.8) blur(2.5px);
+  opacity: 0.16;
+  -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 32%, #000 100%);
+  mask-image: linear-gradient(180deg, transparent 0%, #000 32%, #000 100%);
+}
 .footer-inner {
+  position: relative;
+  z-index: 1;
   max-width: 1320px;
   margin: 0 auto;
   display: grid;
@@ -1092,6 +1208,19 @@ canvas { max-width: 100%; }
   font-size: 11px !important;
   color: var(--dim);
 }
+.footer-credits {
+  display: inline-block;
+  margin-top: 8px;
+  max-width: 840px;
+  line-height: 1.7;
+}
+.footer-credits a {
+  color: var(--muted);
+  text-decoration: none;
+  border-bottom: 1px solid rgba(148, 163, 184, 0.24);
+  transition: color 0.2s, border-color 0.2s;
+}
+.footer-credits a:hover { color: var(--cyan); border-color: rgba(34, 211, 238, 0.5); }
 
 /* ----------------------------- REVEAL ----------------------------- */
 .reveal {
@@ -1149,6 +1278,19 @@ canvas { max-width: 100%; }
   .card-head { flex-wrap: wrap; }
   .table-scroll { max-height: 380px; }
   .gauge-big { font-size: 26px; }
+}
+
+@media (max-width: 900px) {
+  .hl-bel, .hl-maradona { display: none; }
+  .hl-san, .hl-messi { height: 62vh; opacity: 0.13; }
+  .bl-esq, .bl-maradona { display: none; }
+  .bl-san, .bl-messi { opacity: 0.04; }
+  .catamarca-portrait { width: 180px; height: 340px; right: -36px; opacity: 0.08; }
+}
+@media (max-width: 640px) {
+  .hero-legends { display: none; }
+  .bg-legend { opacity: 0.032; }
+  .catamarca-portrait { display: none; }
 }
 
 @media (prefers-reduced-motion: reduce) {
